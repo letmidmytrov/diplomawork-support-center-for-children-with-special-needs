@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Про нас - Largerthan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2220%22 font-size=%2222%22>%E2%9D%A4</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo"><span class="logo-text">largerthan<span class="logo-accent">/</span></span></div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="about.html" class="active">Про нас</a></li>
+                        <li><a href="what-we-do.html">Що ми робимо</a></li>
+                        <li><a href="media.html">Медіа</a></li>
+                        <li><a href="contact.html">Контакти</a></li>
+                    </ul>
+                </nav>
+                <div class="header-tools">
+                    <button id="searchToggle" class="icon-btn" type="button" title="Пошук (Ctrl+K)" aria-label="Пошук">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button id="themeToggle" class="icon-btn theme-toggle" type="button" title="Перемкнути тему" aria-label="Перемкнути тему">
+                        <i class="fas fa-moon icon-moon"></i>
+                        <i class="fas fa-sun icon-sun"></i>
+                    </button>
+                    <a href="#" class="btn-donate open-donate-modal" id="mainDonateBtn">
+                        <i class="fas fa-heart"></i>
+                        <span>Пожертвувати</span>
+                    </a>
+                </div>
+                <div class="burger-menu">
+                    <div class="burger-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <div class="page-header-content">
+                    <span class="page-badge">Про нас</span>
+                    <h1 class="page-title">Ми є неурядовою організацією</h1>
+                    <p class="page-desc">З 2010 року ми працюємо над створенням інклюзивного середовища для дітей з особливими потребами в Україні</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-hero section-padding">
+            <div class="container">
+                <div class="about-hero-grid">
+                    <div class="about-hero-text">
+                        <p class="bold-text">Ми створюємо інклюзивне середовище для дітей з особливими потребами в Україні з 2010 року.</p>
+                        <p>Наша місія — забезпечити кожній дитині доступ до якісної освіти, медичної допомоги та соціальної підтримки. Ми віримо, що кожна дитина заслуговує на щасливе дитинство та можливість повністю реалізувати свій потенціал.</p>
+                        <div class="about-stats-mini">
+                            <div><strong>5000+</strong> дітей отримали допомогу</div>
+                            <div><strong>24</strong> центри по Україні</div>
+                            <div><strong>450+</strong> активних волонтерів</div>
+                        </div>
+                    </div>
+                    <div class="about-hero-video">
+                        <div class="video-wrapper btn-video" style="cursor: pointer;">
+                            <img src="IMG/b2.jpg" alt="Наша команда">
+                            <div class="play-icon-large"><i class="fas fa-play"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mission-vision section-padding bg-light">
+            <div class="container">
+                <div class="mission-vision-grid">
+                    <div class="mission-card">
+                        <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+                        <span class="card-subtitle">Наша Місія</span>
+                        <h3>Ми забезпечуємо інклюзивну турботу для дітей</h3>
+                        <p>Створити систему підтримки, де кожна дитина з особливими потребами отримує необхідну допомогу, любов та можливість розвиватися незалежно від її стану здоров'я.</p>
+                    </div>
+                    <div class="vision-card">
+                        <div class="card-icon"><i class="fas fa-eye"></i></div>
+                        <span class="card-subtitle">Наше Бачення</span>
+                        <h3>Забезпечити більше турботи дітям по всьому світу</h3>
+                        <p>Побудувати суспільство, де діти з особливими потребами є повноправними членами, а інклюзія стає нормою життя, а не винятком.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="values-section section-padding">
+            <div class="container">
+                <div class="values-header">
+                    <span class="section-subtitle">Наші цінності</span>
+                    <h2 class="section-title">Те, у що ми віримо</h2>
+                </div>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <i class="fas fa-heart"></i>
+                        <h4>Любов та турбота</h4>
+                        <p>Кожна дитина заслуговує на любов, повагу та турботу незалежно від її особливостей.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <h4>Інклюзивність</h4>
+                        <p>Ми віримо в суспільство, де кожен має рівні можливості та доступ до всіх сфер життя.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-chalkboard-user"></i>
+                        <h4>Професіоналізм</h4>
+                        <p>Наша команда складається з висококваліфікованих фахівців, які постійно підвищують свою кваліфікацію.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Прозорість</h4>
+                        <p>Ми звітуємо про кожну витрачену гривню та забезпечуємо повну прозорість нашої діяльності.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="journey-section">
+            <div class="container">
+                <div class="journey-wrapper">
+                    <div class="journey-text">
+                        <span class="section-subtitle">НАША ПОДОРОЖ</span>
+                        <h2>Як ми зібрали 34 мільйони гривень</h2>
+                        <p>За 13 років роботи ми змогли допомогти більш ніж 5000 дітей по всій Україні. Кожна пожертва йде на конкретну справу та змінює життя дітей на краще.</p>
+                        <div class="journey-stats">
+                            <div class="j-stat">
+                                <span class="counter" data-count="34">0</span><span>M+</span>
+                                <p>Отримано пожертв</p>
+                            </div>
+                            <div class="j-stat">
+                                <span class="counter" data-count="450">0</span><span>+</span>
+                                <p>Волонтерів</p>
+                            </div>
+                            <div class="j-stat">
+                                <span class="counter" data-count="24">0</span><span>+</span>
+                                <p>Центрів допомоги</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="journey-image">
+                        <img src="IMG/v1.jpg" alt="Наша подорож">
+                        <div class="journey-year">2010</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="team-section section-padding">
+            <div class="container">
+                <div class="team-header">
+                    <span class="section-subtitle">Наша команда</span>
+                    <h2 class="section-title">Зустрічайте наших професіоналів</h2>
+                    <p>Наші фахівці щодня працюють над тим, щоб змінити життя дітей на краще</p>
+                </div>
+                <div class="team-grid" id="teamContainer">
+                    <!-- Динамічно з data/db.json -->
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-events section-padding bg-light">
+            <div class="container">
+                <div class="events-header">
+                    <span class="section-subtitle">Наші події</span>
+                    <h2 class="section-title">Майбутні заходи</h2>
+                </div>
+                <div class="events-cards">
+                    <div class="event-card">
+                        <div class="event-date">
+                            <span class="day">13</span>
+                            <span class="month">КВІ</span>
+                        </div>
+                        <div class="event-info">
+                            <span class="event-tag">НАСТУПНІ ПОДІЇ</span>
+                            <h3>День з нашими чудовими дітьми</h3>
+                            <p>Приєднуйтесь до нашого щорічного свята для дітей</p>
+                        </div>
+                        <div class="event-arrow"><i class="fas fa-arrow-right"></i></div>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-date">
+                            <span class="day">25</span>
+                            <span class="month">КВІ</span>
+                        </div>
+                        <div class="event-info">
+                            <span class="event-tag">НАСТУПНІ ПОДІЇ</span>
+                            <h3>Семінар: Турбота про дітей з аутизмом</h3>
+                            <p>Освітній семінар для батьків та фахівців</p>
+                        </div>
+                        <div class="event-arrow"><i class="fas fa-arrow-right"></i></div>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-date">
+                            <span class="day">10</span>
+                            <span class="month">ТРА</span>
+                        </div>
+                        <div class="event-info">
+                            <span class="event-tag">НАСТУПНІ ПОДІЇ</span>
+                            <h3>Благодійний забіг</h3>
+                            <p>Спортивний захід для збору коштів</p>
+                        </div>
+                        <div class="event-arrow"><i class="fas fa-arrow-right"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>largerthan<span class="logo-accent">/</span></h3>
+                    <p>Створюємо інклюзивне середовище для дітей з особливими потребами в Україні з 2010 року.</p>
+                    <div class="footer-socials">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Навігація</h4>
+                    <ul>
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="about.html">Про нас</a></li>
+                        <li><a href="what-we-do.html">Що ми робимо</a></li>
+                        <li><a href="media.html">Медіа</a></li>
+                        <li><a href="contact.html">Контакти</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Підтримка</h4>
+                    <ul>
+                        <li><a href="#" class="open-donate-modal">Пожертвувати</a></li>
+                        <li><a href="#" class="open-volunteer-modal">Стати волонтером</a></li>
+                        <li><a href="#">Партнерство</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Контакти</h4>
+                    <ul class="footer-contacts">
+                        <li><i class="fas fa-map-marker-alt"></i> вул. Хрещатик 1, Київ</li>
+                        <li><i class="fas fa-phone-alt"></i> +380 44 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@largerthan.org</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Підпишіться</h4>
+                    <p>Отримуйте новини та оновлення</p>
+                    <form class="subscribe-form">
+                        <div class="subscribe-input-group">
+                            <input type="email" placeholder="Ваш Email">
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Largerthan. Всі права захищені.</p>
+                <div class="footer-links">
+                    <a href="#">Політика конфіденційності</a>
+                    <a href="#">Умови використання</a>
+                    <a href="admin.html" title="Адмін-панель (демо JSON DB)">Адмін</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="donateModal" class="modal-overlay">
+        <div class="modal-window">
+            <div class="modal-close-btn">&times;</div>
+            <h2 class="modal-title">Підтримати нас</h2>
+            <p class="modal-description">Ваша пожертва допоможе дітям отримати необхідну допомогу.</p>
+            <form class="modal-form" id="donateForm">
+                <div class="donation-amounts">
+                    <button type="button" data-amount="500" class="amount-btn">500₴</button>
+                    <button type="button" data-amount="1000" class="amount-btn">1000₴</button>
+                    <button type="button" data-amount="2000" class="amount-btn">2000₴</button>
+                    <button type="button" data-amount="5000" class="amount-btn">5000₴</button>
+                    <button type="button" data-amount="other" class="amount-btn">Інша сума</button>
+                </div>
+                <div class="input-group custom-amount" style="display: none;">
+                    <label>Сума пожертви (₴)</label>
+                    <input type="number" id="customAmount" class="line-input" placeholder="Введіть суму">
+                </div>
+                <div class="form-row">
+                    <div class="input-group"><label>Ім'я</label><input type="text" id="donateName" class="line-input" required></div>
+                    <div class="input-group"><label>Прізвище</label><input type="text" id="donateSurname" class="line-input" required></div>
+                </div>
+                <div class="input-group"><label>Email</label><input type="email" id="donateEmail" class="line-input" required></div>
+                <button type="submit" class="modal-submit-btn">Підтримати</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="volunteerModal" class="modal-overlay">
+        <div class="modal-window">
+            <div class="modal-close-btn">&times;</div>
+            <h2 class="modal-title">Стати волонтером</h2>
+            <p class="modal-description">Заповніть форму, щоб приєднатися до нашої команди.</p>
+            <form class="modal-form" id="volunteerForm">
+                <div class="form-row">
+                    <div class="input-group"><label>Ім'я</label><input type="text" id="volunteerName" class="line-input" required></div>
+                    <div class="input-group"><label>Прізвище</label><input type="text" id="volunteerSurname" class="line-input" required></div>
+                </div>
+                <div class="input-group"><label>Email</label><input type="email" id="volunteerEmail" class="line-input" required></div>
+                <div class="input-group"><label>Телефон</label><input type="tel" id="volunteerPhone" class="line-input" required></div>
+                <div class="input-group"><label>Чому ви хочете стати волонтером?</label><textarea id="volunteerMessage" class="box-input" rows="3" required></textarea></div>
+                <button type="submit" class="modal-submit-btn">Надіслати заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <video controls id="mainVideo" width="100%">
+                <source src="IMG/212511_tiny.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <div id="scrollToTop" class="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

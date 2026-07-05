@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Медіа - Largerthan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2220%22 font-size=%2222%22>%E2%9D%A4</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo"><span class="logo-text">largerthan<span class="logo-accent">/</span></span></div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="about.html">Про нас</a></li>
+                        <li><a href="what-we-do.html">Що ми робимо</a></li>
+                        <li><a href="media.html" class="active">Медіа</a></li>
+                        <li><a href="contact.html">Контакти</a></li>
+                    </ul>
+                </nav>
+                <div class="header-tools">
+                    <button id="searchToggle" class="icon-btn" type="button" title="Пошук (Ctrl+K)" aria-label="Пошук">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button id="themeToggle" class="icon-btn theme-toggle" type="button" title="Перемкнути тему" aria-label="Перемкнути тему">
+                        <i class="fas fa-moon icon-moon"></i>
+                        <i class="fas fa-sun icon-sun"></i>
+                    </button>
+                    <a href="#" class="btn-donate open-donate-modal" id="mainDonateBtn">
+                        <i class="fas fa-heart"></i>
+                        <span>Пожертвувати</span>
+                    </a>
+                </div>
+                <div class="burger-menu">
+                    <div class="burger-icon">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero with stats -->
+        <section class="media-hero">
+            <div class="container">
+                <div class="media-hero-grid">
+                    <div>
+                        <span class="page-badge">Медіа-простір</span>
+                        <h1 class="page-title" style="margin-top:12px">Історії, які змінюють світ</h1>
+                        <p class="page-desc" style="margin-top:14px">Фото- і відео-хроніка наших проєктів, інтерв'ю з родинами та найсвіжіші новини з фронту інклюзії.</p>
+                        <div class="media-hero-stats">
+                            <div><strong id="mhPhotos">0</strong><span>фотографій</span></div>
+                            <div><strong id="mhVideos">0</strong><span>відео</span></div>
+                            <div><strong id="mhPosts">0</strong><span>статей</span></div>
+                        </div>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+                            <a href="#galleryAnchor" class="btn-primary"><i class="fas fa-images"></i> Галерея</a>
+                            <a href="#blogAnchor" class="btn-outline"><i class="fas fa-newspaper"></i> Читати блог</a>
+                        </div>
+                    </div>
+                    <div class="media-hero-collage">
+                        <img src="IMG/b1.jpg" alt="" class="mh-1">
+                        <img src="IMG/b2.jpg" alt="" class="mh-2">
+                        <img src="IMG/b3.jpg" alt="" class="mh-3">
+                        <img src="IMG/n1.jpg" alt="" class="mh-4">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured story -->
+        <section class="featured-story-section">
+            <div class="container">
+                <div class="featured-story">
+                    <div class="featured-thumb">
+                        <img src="IMG/v1.jpg" alt="Featured story">
+                        <button class="play-btn-big btn-video" aria-label="Дивитися відео">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="featured-text">
+                        <span class="badge-pill"><i class="fas fa-star"></i> Історія тижня</span>
+                        <h2>Артем знову посміхається</h2>
+                        <p>Шість місяців роботи з командою терапевтів, нове крісло і друзі, які стали родиною — історія хлопчика з ДЦП, що навчила нас вірити сильніше.</p>
+                        <div class="featured-meta">
+                            <span><i class="fas fa-clock"></i> 7 хв читання</span>
+                            <span><i class="fas fa-eye"></i> 12 480</span>
+                            <span><i class="fas fa-heart"></i> 924</span>
+                        </div>
+                        <a href="#blogAnchor" class="btn-primary"><i class="fas fa-book-open"></i> Читати повну історію</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section id="galleryAnchor" class="gallery-section section-padding bg-light">
+            <div class="container">
+                <div class="section-head-row">
+                    <div>
+                        <span class="section-subtitle">Галерея</span>
+                        <h2 class="section-title">Моменти, які надихають</h2>
+                    </div>
+                    <div class="gallery-search">
+                        <i class="fas fa-search"></i>
+                        <input type="search" id="galleryQuery" placeholder="Пошук у галереї…">
+                    </div>
+                </div>
+                <div class="gallery-filters v2-filters">
+                    <button class="filter-btn active" data-filter="all"><i class="fas fa-th"></i> Всі</button>
+                    <button class="filter-btn" data-filter="events"><i class="fas fa-calendar"></i> Події</button>
+                    <button class="filter-btn" data-filter="therapy"><i class="fas fa-heartbeat"></i> Терапія</button>
+                    <button class="filter-btn" data-filter="education"><i class="fas fa-graduation-cap"></i> Освіта</button>
+                    <button class="filter-btn" data-filter="sports"><i class="fas fa-running"></i> Спорт</button>
+                </div>
+                <div class="masonry-gallery" id="mediaGallery">
+                    <!-- Динамічне завантаження галереї -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Videos -->
+        <section class="video-section section-padding">
+            <div class="container">
+                <div class="section-head-row">
+                    <div>
+                        <span class="section-subtitle">Відео</span>
+                        <h2 class="section-title">Дивіться наші історії</h2>
+                    </div>
+                </div>
+                <div class="videos-grid v2-videos" id="videosContainer">
+                    <!-- Динамічне завантаження відео з db.json -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Press / mentions -->
+        <section class="press-section section-padding bg-light">
+            <div class="container">
+                <span class="section-subtitle" style="text-align:center;display:block">Про нас пишуть</span>
+                <h2 class="section-title" style="text-align:center">Згадки в медіа</h2>
+                <div class="press-grid">
+                    <div class="press-card">
+                        <div class="press-logo">BBC</div>
+                        <p>«Largerthan показує, що інклюзія — це не теорія, а щоденна робота».</p>
+                    </div>
+                    <div class="press-card">
+                        <div class="press-logo">Forbes</div>
+                        <p>«Один з 10 найперспективніших соціальних проєктів України».</p>
+                    </div>
+                    <div class="press-card">
+                        <div class="press-logo">UNICEF</div>
+                        <p>«Партнер року в категорії дитячої реабілітації».</p>
+                    </div>
+                    <div class="press-card">
+                        <div class="press-logo">ICTV</div>
+                        <p>«Сюжет про нашу команду подивилися понад 2 млн глядачів».</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog -->
+        <section id="blogAnchor" class="blog-section section-padding">
+            <div class="container">
+                <div class="section-head-row">
+                    <div>
+                        <span class="section-subtitle">Блог</span>
+                        <h2 class="section-title">Останні новини та статті</h2>
+                    </div>
+                </div>
+                <div class="blog-grid v2-blog" id="blogContainer">
+                    <!-- Динамічне завантаження блогу -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter-section">
+            <div class="container">
+                <div class="newsletter-card">
+                    <div>
+                        <span class="section-subtitle">Підписка</span>
+                        <h2>Не пропустіть жодну історію</h2>
+                        <p>Раз на тиждень — лист із головними новинами, новими статтями та закритими подіями.</p>
+                    </div>
+                    <form class="subscribe-form newsletter-form">
+                        <div class="subscribe-input-group">
+                            <input type="email" placeholder="Ваш email" required>
+                            <button type="submit"><i class="fas fa-paper-plane"></i> Підписатися</button>
+                        </div>
+                        <small>Без спаму. У будь-який момент можете відписатися.</small>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+        <button class="lightbox-close" aria-label="Закрити">&times;</button>
+        <button class="lightbox-prev" aria-label="Попереднє"><i class="fas fa-chevron-left"></i></button>
+        <button class="lightbox-next" aria-label="Наступне"><i class="fas fa-chevron-right"></i></button>
+        <figure class="lightbox-figure">
+            <img id="lightboxImg" src="" alt="">
+            <figcaption>
+                <h4 id="lightboxTitle"></h4>
+                <p id="lightboxDesc"></p>
+            </figcaption>
+        </figure>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>largerthan<span class="logo-accent">/</span></h3>
+                    <p>Створюємо інклюзивне середовище для дітей з особливими потребами в Україні з 2010 року.</p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Навігація</h4>
+                    <ul>
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="about.html">Про нас</a></li>
+                        <li><a href="what-we-do.html">Що ми робимо</a></li>
+                        <li><a href="media.html">Медіа</a></li>
+                        <li><a href="contact.html">Контакти</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Підтримка</h4>
+                    <ul>
+                        <li><a href="#" class="open-donate-modal">Пожертвувати</a></li>
+                        <li><a href="#" class="open-volunteer-modal">Стати волонтером</a></li>
+                        <li><a href="#">Партнерство</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Контакти</h4>
+                    <ul class="footer-contacts">
+                        <li><i class="fas fa-map-marker-alt"></i> вул. Хрещатик 1, Київ</li>
+                        <li><i class="fas fa-phone-alt"></i> +380 44 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@largerthan.org</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Підпишіться</h4>
+                    <p>Отримуйте новини та оновлення</p>
+                    <form class="subscribe-form">
+                        <div class="subscribe-input-group">
+                            <input type="email" placeholder="Ваш Email">
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Largerthan. Всі права захищені.</p>
+                <div class="footer-links">
+                    <a href="#">Політика конфіденційності</a>
+                    <a href="#">Умови використання</a>
+                    <a href="admin.html" title="Адмін-панель (демо JSON DB)">Адмін</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <video id="mainVideo" controls>
+                <source src="IMG/kid.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <div id="donateModal" class="modal-overlay">
+        <div class="modal-window">
+            <div class="modal-close-btn">&times;</div>
+            <h2 class="modal-title">Підтримати нас</h2>
+            <p class="modal-description">Ваша пожертва допоможе дітям отримати необхідну допомогу.</p>
+            <form class="modal-form" id="donateForm">
+                <div class="donation-amounts">
+                    <button type="button" data-amount="500" class="amount-btn">500₴</button>
+                    <button type="button" data-amount="1000" class="amount-btn">1000₴</button>
+                    <button type="button" data-amount="2000" class="amount-btn">2000₴</button>
+                    <button type="button" data-amount="5000" class="amount-btn">5000₴</button>
+                    <button type="button" data-amount="other" class="amount-btn">Інша сума</button>
+                </div>
+                <div class="input-group custom-amount" style="display: none;">
+                    <label>Сума пожертви (₴)</label>
+                    <input type="number" id="customAmount" class="line-input" placeholder="Введіть суму">
+                </div>
+                <div class="form-row">
+                    <div class="input-group"><label>Ім'я</label><input type="text" id="donateName" class="line-input" required></div>
+                    <div class="input-group"><label>Прізвище</label><input type="text" id="donateSurname" class="line-input" required></div>
+                </div>
+                <div class="input-group"><label>Email</label><input type="email" id="donateEmail" class="line-input" required></div>
+                <button type="submit" class="modal-submit-btn">Підтримати</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="volunteerModal" class="modal-overlay">
+        <div class="modal-window">
+            <div class="modal-close-btn">&times;</div>
+            <h2 class="modal-title">Стати волонтером</h2>
+            <p class="modal-description">Заповніть форму, щоб приєднатися до нашої команди.</p>
+            <form class="modal-form" id="volunteerForm">
+                <div class="form-row">
+                    <div class="input-group"><label>Ім'я</label><input type="text" id="volunteerName" class="line-input" required></div>
+                    <div class="input-group"><label>Прізвище</label><input type="text" id="volunteerSurname" class="line-input" required></div>
+                </div>
+                <div class="input-group"><label>Email</label><input type="email" id="volunteerEmail" class="line-input" required></div>
+                <div class="input-group"><label>Телефон</label><input type="tel" id="volunteerPhone" class="line-input" required></div>
+                <div class="input-group"><label>Чому ви хочете стати волонтером?</label><textarea id="volunteerMessage" class="box-input" rows="3" required></textarea></div>
+                <button type="submit" class="modal-submit-btn">Надіслати заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="scrollToTop" class="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="script.js"></script>
+    <script>
+    // Lightbox & gallery search
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('mediaGallery');
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbTitle = document.getElementById('lightboxTitle');
+      const lbDesc = document.getElementById('lightboxDesc');
+      let items = []; let idx = 0;
+
+      function refreshItems() {
+        items = Array.from(grid.querySelectorAll('.gallery-item'));
+      }
+
+      function open(i) {
+        if (!items.length) return;
+        idx = (i + items.length) % items.length;
+        const el = items[idx];
+        const img = el.querySelector('img');
+        lbImg.src = img ? img.src : '';
+        lbTitle.textContent = (el.querySelector('h4') || {}).textContent || '';
+        lbDesc.textContent = (el.querySelector('p') || {}).textContent || '';
+        lb.classList.add('show');
+        lb.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+      function close() {
+        lb.classList.remove('show');
+        lb.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      lb.querySelector('.lightbox-close').addEventListener('click', close);
+      lb.querySelector('.lightbox-prev').addEventListener('click', () => open(idx - 1));
+      lb.querySelector('.lightbox-next').addEventListener('click', () => open(idx + 1));
+      lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('show')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') open(idx - 1);
+        if (e.key === 'ArrowRight') open(idx + 1);
+      });
+
+      // Watch for the gallery being rendered
+      const obs = new MutationObserver(() => {
+        refreshItems();
+        items.forEach((el, i) => {
+          if (el.dataset.lbBound) return;
+          el.dataset.lbBound = '1';
+          el.addEventListener('click', (e) => {
+            if (e.target.closest('button, .like-btn, .share-btn')) return;
+            open(i);
+          });
+        });
+
+        // counters
+        const photos = document.getElementById('mhPhotos');
+        const posts = document.getElementById('mhPosts');
+        const videos = document.getElementById('mhVideos');
+        if (photos) photos.textContent = items.length;
+        if (videos) videos.textContent = document.querySelectorAll('.video-card.v2').length;
+        if (posts && window.DB) {
+          DB.ready().then((seed) => { posts.textContent = (seed.blog || []).length; });
+        }
+      });
+      obs.observe(grid, { childList: true });
+
+      // Gallery search
+      const q = document.getElementById('galleryQuery');
+      if (q) {
+        q.addEventListener('input', () => {
+          const v = q.value.trim().toLowerCase();
+          items.forEach((el) => {
+            const t = (el.querySelector('h4') || {}).textContent || '';
+            const d = (el.querySelector('p') || {}).textContent || '';
+            const match = !v || (t + ' ' + d).toLowerCase().includes(v);
+            el.style.display = match ? '' : 'none';
+          });
+        });
+      }
+    });
+    </script>
+</body>
+</html>

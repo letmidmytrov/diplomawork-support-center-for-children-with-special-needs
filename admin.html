@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адмін-панель — Largerthan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2220%22 font-size=%2222%22>%E2%9D%A4</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo"><span class="logo-text">largerthan<span class="logo-accent">/</span></span></div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="about.html">Про нас</a></li>
+                        <li><a href="what-we-do.html">Що ми робимо</a></li>
+                        <li><a href="media.html">Медіа</a></li>
+                        <li><a href="contact.html">Контакти</a></li>
+                        <li><a href="admin.html" class="active">Адмін</a></li>
+                    </ul>
+                </nav>
+                <div class="header-tools">
+                    <button id="searchToggle" class="icon-btn" type="button" title="Пошук (Ctrl+K)" aria-label="Пошук">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button id="themeToggle" class="icon-btn theme-toggle" type="button" title="Перемкнути тему" aria-label="Перемкнути тему">
+                        <i class="fas fa-moon icon-moon"></i>
+                        <i class="fas fa-sun icon-sun"></i>
+                    </button>
+                    <a href="#" class="btn-donate open-donate-modal">
+                        <i class="fas fa-heart"></i>
+                        <span>Пожертвувати</span>
+                    </a>
+                </div>
+                <div class="burger-menu">
+                    <div class="burger-icon">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-page">
+        <div class="container">
+            <div class="admin-header">
+                <div>
+                    <span class="section-subtitle">Адмін-панель</span>
+                    <h1 class="section-title" style="margin-top:8px;">Панель керування даними</h1>
+                    <p style="color:var(--text-muted);max-width:680px">Усі дані живуть локально у вашому браузері (localStorage) та частково у <code>data/db.json</code>. Це демо-дашборд: пожертви, заявки волонтерів, повідомлення з контактів, підписки, лайки, коментарі та досягнення.</p>
+                </div>
+                <div class="admin-actions">
+                    <button id="exportBtn" type="button"><i class="fas fa-file-export"></i> Експорт JSON</button>
+                    <label for="importInput" style="display:inline-block;cursor:pointer">
+                        <span class="admin-actions">
+                            <button type="button" onclick="document.getElementById('importInput').click()"><i class="fas fa-file-import"></i> Імпорт JSON</button>
+                        </span>
+                    </label>
+                    <input type="file" id="importInput" accept="application/json" style="display:none">
+                    <button id="seedDemoBtn" type="button"><i class="fas fa-database"></i> Наповнити демо</button>
+                    <button id="clearAllBtn" class="danger" type="button"><i class="fas fa-trash"></i> Очистити все</button>
+                </div>
+            </div>
+
+            <div class="admin-stats">
+                <div class="admin-stat-card">
+                    <span class="l">Пожертвувань</span>
+                    <span class="v" id="statDonationsCount">0</span>
+                </div>
+                <div class="admin-stat-card acc">
+                    <span class="l">Сума пожертв</span>
+                    <span class="v" id="statDonationsSum">0 ₴</span>
+                </div>
+                <div class="admin-stat-card suc">
+                    <span class="l">Волонтерів</span>
+                    <span class="v" id="statVolunteers">0</span>
+                </div>
+                <div class="admin-stat-card dnk">
+                    <span class="l">Повідомлень</span>
+                    <span class="v" id="statContacts">0</span>
+                </div>
+                <div class="admin-stat-card">
+                    <span class="l">Підписників</span>
+                    <span class="v" id="statSubs">0</span>
+                </div>
+                <div class="admin-stat-card acc">
+                    <span class="l">Усього лайків</span>
+                    <span class="v" id="statLikes">0</span>
+                </div>
+                <div class="admin-stat-card suc">
+                    <span class="l">Коментарів</span>
+                    <span class="v" id="statComments">0</span>
+                </div>
+                <div class="admin-stat-card dnk">
+                    <span class="l">Досягнень</span>
+                    <span class="v" id="statAchievements">0</span>
+                </div>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="donations">Пожертви</button>
+                <button class="admin-tab" data-tab="volunteers">Волонтери</button>
+                <button class="admin-tab" data-tab="contacts">Повідомлення</button>
+                <button class="admin-tab" data-tab="subscribers">Підписники</button>
+                <button class="admin-tab" data-tab="comments">Коментарі</button>
+                <button class="admin-tab" data-tab="likes">Лайки</button>
+                <button class="admin-tab" data-tab="achievements">Досягнення</button>
+            </div>
+
+            <div class="admin-table-wrap">
+                <div id="adminTableContainer"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Donate modal (для FAB / btn-donate) -->
+    <div id="donateModal" class="modal-overlay">
+        <div class="modal-window">
+            <div class="modal-close-btn">&times;</div>
+            <h2 class="modal-title">Підтримати нас</h2>
+            <p class="modal-description">Ваша пожертва допоможе дітям отримати необхідну допомогу.</p>
+            <form class="modal-form" id="donateForm">
+                <div class="donation-amounts">
+                    <button type="button" data-amount="500" class="amount-btn">500₴</button>
+                    <button type="button" data-amount="1000" class="amount-btn">1000₴</button>
+                    <button type="button" data-amount="2000" class="amount-btn">2000₴</button>
+                    <button type="button" data-amount="5000" class="amount-btn">5000₴</button>
+                    <button type="button" data-amount="other" class="amount-btn">Інша сума</button>
+                </div>
+                <div class="input-group custom-amount" style="display: none;">
+                    <label>Сума пожертви (₴)</label>
+                    <input type="number" id="customAmount" class="line-input" placeholder="Введіть суму">
+                </div>
+                <div class="form-row">
+                    <div class="input-group"><label>Ім'я</label><input type="text" id="donateName" class="line-input" required></div>
+                    <div class="input-group"><label>Прізвище</label><input type="text" id="donateSurname" class="line-input" required></div>
+                </div>
+                <div class="input-group"><label>Email</label><input type="email" id="donateEmail" class="line-input" required></div>
+                <button type="submit" class="modal-submit-btn">Підтримати</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="volunteerModal" class="modal-overlay">
+        <div class="modal-window">
+            <div class="modal-close-btn">&times;</div>
+            <h2 class="modal-title">Стати волонтером</h2>
+            <p class="modal-description">Заповніть форму, щоб приєднатися до нашої команди.</p>
+            <form class="modal-form" id="volunteerForm">
+                <div class="form-row">
+                    <div class="input-group"><label>Ім'я</label><input type="text" id="volunteerName" class="line-input" required></div>
+                    <div class="input-group"><label>Прізвище</label><input type="text" id="volunteerSurname" class="line-input" required></div>
+                </div>
+                <div class="input-group"><label>Email</label><input type="email" id="volunteerEmail" class="line-input" required></div>
+                <div class="input-group"><label>Телефон</label><input type="tel" id="volunteerPhone" class="line-input" required></div>
+                <div class="input-group"><label>Чому ви хочете стати волонтером?</label><textarea id="volunteerMessage" class="box-input" rows="3" required></textarea></div>
+                <button type="submit" class="modal-submit-btn">Надіслати заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="scrollToTop" class="scroll-to-top"><i class="fas fa-arrow-up"></i></div>
+
+    <script src="db.js"></script>
+    <script src="script.js"></script>
+    <script>
+    (function () {
+      'use strict';
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+      function refreshStats() {
+        $('#statDonationsCount').textContent = DB.totals.donationsCount();
+        $('#statDonationsSum').textContent   = LT.fmtUah(DB.totals.donationsUah());
+        $('#statVolunteers').textContent     = DB.totals.volunteersCount();
+        $('#statContacts').textContent       = DB.totals.contactsCount();
+        $('#statSubs').textContent           = DB.totals.subscribersCount();
+        $('#statLikes').textContent          = DB.list('likes').reduce((s, x) => s + (x.count || 0), 0);
+        $('#statComments').textContent       = DB.list('comments').length;
+        $('#statAchievements').textContent   = DB.list('achievements').length;
+      }
+
+      function tableHtml(headers, rows, render) {
+        if (!rows.length) {
+          return '<div class="admin-empty">Тут поки порожньо. Поверніться на сайт і додайте кілька записів — або скористайтесь кнопкою «Наповнити демо».</div>';
+        }
+        return `
+          <table class="admin-table">
+            <thead><tr>${headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
+            <tbody>${rows.map(render).join('')}</tbody>
+          </table>`;
+      }
+
+      const escape = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      function renderTab(tab) {
+        const root = $('#adminTableContainer');
+        if (tab === 'donations') {
+          const rows = DB.list('donations').slice().reverse();
+          root.innerHTML = tableHtml(
+            ['Дата', "Імʼя", 'Email', 'Сума'],
+            rows,
+            (r) => `<tr>
+              <td>${escape(LT.fmtDate(r.createdAt))}</td>
+              <td>${escape((r.name || '') + ' ' + (r.surname || ''))}</td>
+              <td>${escape(r.email)}</td>
+              <td><strong>${LT.fmtUah(Number(r.amount) || 0)}</strong></td>
+            </tr>`
+          );
+        }
+        if (tab === 'volunteers') {
+          const rows = DB.list('volunteers').slice().reverse();
+          root.innerHTML = tableHtml(
+            ['Дата', "Імʼя", 'Email', 'Телефон', 'Мотивація'],
+            rows,
+            (r) => `<tr>
+              <td>${escape(LT.fmtDate(r.createdAt))}</td>
+              <td>${escape((r.name || '') + ' ' + (r.surname || ''))}</td>
+              <td>${escape(r.email)}</td>
+              <td>${escape(r.phone)}</td>
+              <td>${escape((r.message || '').slice(0, 120))}</td>
+            </tr>`
+          );
+        }
+        if (tab === 'contacts') {
+          const rows = DB.list('contacts').slice().reverse();
+          root.innerHTML = tableHtml(
+            ['Дата', "Імʼя", 'Email', 'Тема', 'Текст'],
+            rows,
+            (r) => `<tr>
+              <td>${escape(LT.fmtDate(r.createdAt))}</td>
+              <td>${escape((r.name || '') + ' ' + (r.surname || ''))}</td>
+              <td>${escape(r.email)}</td>
+              <td>${escape(r.subject)}</td>
+              <td>${escape((r.message || '').slice(0, 140))}</td>
+            </tr>`
+          );
+        }
+        if (tab === 'subscribers') {
+          const rows = DB.list('subscribers').slice().reverse();
+          root.innerHTML = tableHtml(
+            ['Дата', 'Email'], rows,
+            (r) => `<tr><td>${escape(LT.fmtDate(r.createdAt))}</td><td>${escape(r.email)}</td></tr>`
+          );
+        }
+        if (tab === 'comments') {
+          const rows = DB.list('comments').slice().reverse();
+          root.innerHTML = tableHtml(
+            ['Дата', 'Пост', 'Автор', 'Текст'], rows,
+            (r) => `<tr>
+              <td>${escape(LT.fmtDate(r.createdAt))}</td>
+              <td>${escape(r.postId)}</td>
+              <td>${escape(r.author)}</td>
+              <td>${escape((r.text || '').slice(0, 200))}</td>
+            </tr>`
+          );
+        }
+        if (tab === 'likes') {
+          const rows = DB.list('likes').slice().sort((a, b) => (b.count||0) - (a.count||0));
+          root.innerHTML = tableHtml(
+            ['Item ID', 'Лайків'], rows,
+            (r) => `<tr><td>${escape(r.itemId)}</td><td><strong>${r.count || 0}</strong></td></tr>`
+          );
+        }
+        if (tab === 'achievements') {
+          const rows = DB.getEarnedAchievements().slice().reverse();
+          root.innerHTML = tableHtml(
+            ['Дата', 'Назва', 'Опис'], rows,
+            (r) => `<tr>
+              <td>${escape(LT.fmtDate(r.createdAt))}</td>
+              <td><i class="fas ${escape(r.icon)}"></i> ${escape(r.name)}</td>
+              <td>${escape(r.desc || '')}</td>
+            </tr>`
+          );
+        }
+      }
+
+      $$('.admin-tab').forEach((b) => b.addEventListener('click', () => {
+        $$('.admin-tab').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        renderTab(b.getAttribute('data-tab'));
+      }));
+
+      $('#exportBtn').addEventListener('click', () => { DB.exportJson(); LT.toast('Базу експортовано', 'success'); });
+      $('#importInput').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          await DB.importJson(file);
+          refreshStats(); renderTab(document.querySelector('.admin-tab.active').getAttribute('data-tab'));
+          LT.toast('Базу імпортовано', 'success');
+        } catch (err) {
+          LT.toast('Помилка імпорту: ' + err.message, 'error');
+        }
+      });
+      $('#clearAllBtn').addEventListener('click', () => {
+        if (!confirm('Ви впевнені? Це видалить усі локальні дані сайту.')) return;
+        DB.clearAll();
+        refreshStats(); renderTab(document.querySelector('.admin-tab.active').getAttribute('data-tab'));
+        LT.toast('Усі дані видалено', 'info');
+      });
+      $('#seedDemoBtn').addEventListener('click', () => {
+        const names  = ['Олена', 'Іван', 'Марія', 'Андрій', 'Софія', 'Дмитро'];
+        const emails = ['olena@example.com', 'ivan@example.com', 'maria@example.com', 'andrii@example.com'];
+        for (let i = 0; i < 6; i++) {
+          DB.add('donations', { name: names[i % names.length], surname: 'Демо', email: emails[i % emails.length], amount: [500, 1000, 2000, 5000][i % 4] });
+        }
+        DB.add('volunteers', { name: 'Олександра', surname: 'Демо', email: 'a@example.com', phone: '+380 67 000 0000', message: 'Хочу допомогти дітям!' });
+        DB.add('contacts', { name: 'Тарас', surname: 'Демо', email: 't@example.com', subject: 'Питання', message: 'Як долучитись до партнерства?' });
+        DB.add('subscribers', { email: 'news@example.com' });
+        DB.add('comments', { postId: 'post-1', author: 'Гість', text: 'Дуже корисна стаття, дякую!' });
+        DB.add('shares', { url: 'demo' });
+        DB.like('demo-item');
+        DB.like('demo-item');
+        DB.checkAchievements();
+        refreshStats(); renderTab(document.querySelector('.admin-tab.active').getAttribute('data-tab'));
+        LT.toast('Демо-дані додано', 'success');
+      });
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // невелика пауза, щоб DB.ready встиг відпрацювати у script.js
+        setTimeout(() => { refreshStats(); renderTab('donations'); }, 200);
+      });
+    })();
+    </script>
+</body>
+</html>

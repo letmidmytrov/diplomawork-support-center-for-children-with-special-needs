@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Largerthan - Центр підтримки дітей з особливими потребами</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2220%22 font-size=%2222%22>%E2%9D%A4</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-text">largerthan<span class="logo-accent">/</span></span>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="active">Головна</a></li>
+                        <li><a href="about.html">Про нас</a></li>
+                        <li><a href="what-we-do.html">Що ми робимо</a></li>
+                        <li><a href="media.html">Медіа</a></li>
+                        <li><a href="contact.html">Контакти</a></li>
+                    </ul>
+                </nav>
+                <div class="header-tools">
+                    <button id="searchToggle" class="icon-btn" type="button" title="Пошук (Ctrl+K)" aria-label="Пошук">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button id="themeToggle" class="icon-btn theme-toggle" type="button" title="Перемкнути тему" aria-label="Перемкнути тему">
+                        <i class="fas fa-moon icon-moon"></i>
+                        <i class="fas fa-sun icon-sun"></i>
+                    </button>
+                    <a href="#" class="btn-donate open-donate-modal" id="mainDonateBtn">
+                        <i class="fas fa-heart"></i>
+                        <span>Пожертвувати</span>
+                    </a>
+                </div>
+                <div class="burger-menu">
+                    <div class="burger-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-overlay"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <span>Допомога поруч</span>
+                    </div>
+                    <h1 class="hero-title">Разом ми можемо<br>змінити життя дітей</h1>
+                    <p class="hero-desc">Кожна дитина заслуговує на щасливе дитинство, любов та турботу. Ми створюємо інклюзивне середовище для дітей з особливими потребами.</p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn-primary btn-large open-volunteer-modal">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Стати волонтером</span>
+                        </a>
+                        <a href="#" class="btn-video" id="openModalBtn">
+                            <div class="play-icon">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <span>Дивитись відео</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-us section-padding">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <span class="section-subtitle">Хто ми є</span>
+                        <h2 class="section-title">Ми віримо, що кожна дитина має право на щасливе дитинство</h2>
+                        <p>Заснований у 2010 році, наш центр допоміг більш ніж 5000 дітям з особливими потребами по всій Україні. Ми надаємо комплексну підтримку, включаючи медичну допомогу, освітні програми та психологічну підтримку.</p>
+                        <div class="about-features">
+                            <div class="about-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>13+ років досвіду</span>
+                            </div>
+                            <div class="about-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Професійна команда</span>
+                            </div>
+                            <div class="about-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Індивідуальний підхід</span>
+                            </div>
+                        </div>
+                        <a href="about.html" class="btn-outline">Дізнатись більше</a>
+                    </div>
+                    <div class="about-image">
+                        <img src="IMG/v1.jpg" alt="Діти з особливими потребами">
+                        <div class="about-experience">
+                            <span class="exp-number">13+</span>
+                            <span class="exp-text">років<br>допомоги</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="services-section section-padding bg-light">
+            <div class="container">
+                <div class="services-header">
+                    <span class="section-subtitle">Що ми пропонуємо</span>
+                    <h2 class="section-title">Комплексна підтримка для кожної дитини</h2>
+                    <p>Ми надаємо широкий спектр послуг, щоб забезпечити всебічний розвиток та підтримку дітей з особливими потребами</p>
+                </div>
+                <div class="services-grid" id="services-container">
+                    <!-- Динамічне завантаження послуг -->
+                </div>
+            </div>
+        </section>
+
+        <section class="donation-stats-section section-padding">
+            <div class="container">
+                <div class="donation-stats-wrapper">
+                    <div class="donation-text">
+                        <span class="section-subtitle">Прозорість та довіра</span>
+                        <h2 class="section-title">Як ми витрачаємо ваші пожертви</h2>
+                        <p>Кожна гривня вашої пожертви йде на конкретну справу. Ми гарантуємо повну прозорість використання коштів.</p>
+                        <div class="donation-breakdown">
+                            <div class="breakdown-item">
+                                <div class="breakdown-header">
+                                    <span>Програми допомоги дітям</span>
+                                    <span class="breakdown-percent">65%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="breakdown-header">
+                                    <span>Адміністративні витрати</span>
+                                    <span class="breakdown-percent">15%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 15%"></div>
+                                </div>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="breakdown-header">
+                                    <span>Освітні програми</span>
+                                    <span class="breakdown-percent">12%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 12%"></div>
+                                </div>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="breakdown-header">
+                                    <span>Медичне обладнання</span>
+                                    <span class="breakdown-percent">8%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 8%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="donation-chart">
+                        <div class="donut-chart">
+                            <svg viewBox="0 0 100 100" class="donut-svg">
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#E8ECF0" stroke-width="12"/>
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#F2C94C" stroke-width="12" 
+                                        stroke-dasharray="251.2" stroke-dashoffset="87.92"
+                                        stroke-linecap="round" transform="rotate(-90 50 50)"/>
+                            </svg>
+                            <div class="chart-center">
+                                <span class="chart-total">34M+</span>
+                                <span class="chart-label">зібрано коштів</span>
+                            </div>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item"><span class="legend-color" style="background: #F2C94C;"></span>Програми допомоги (65%)</div>
+                            <div class="legend-item"><span class="legend-color" style="background: #FF5C00;"></span>Адміністративні (15%)</div>
+                            <div class="legend-item"><span class="legend-color" style="background: #1D2130;"></span>Освітні програми (12%)</div>
+                            <div class="legend-item"><span class="legend-color" style="background: #525560;"></span>Медичне обладнання (8%)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects-showcase section-padding">
+            <div class="container">
+                <div class="projects-header">
+                    <span class="section-subtitle">Наші проєкти</span>
+                    <h2 class="section-title">Реальні історії, реальні зміни</h2>
+                    <p>Познайомтеся з дітьми, яким ми допомогли, та дізнайтеся про наші успішні проєкти</p>
+                </div>
+                <div class="projects-showcase-grid" id="projectsShowcaseContainer">
+                    <!-- Динамічне завантаження проєктів -->
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials-section section-padding bg-light">
+            <div class="container">
+                <div class="testimonials-header">
+                    <span class="section-subtitle">Відгуки</span>
+                    <h2 class="section-title">Що говорять наші батьки</h2>
+                </div>
+                <div class="testimonials-slider">
+                    <!-- Динамічне завантаження відгуків -->
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-wrapper">
+                    <div class="cta-content">
+                        <span class="cta-badge">Долучайтеся</span>
+                        <h2>Станьте частиною змін вже сьогодні</h2>
+                        <p>Ваша підтримка може змінити життя дитини на краще. Кожна пожертва, кожна година волонтерства - це крок до щасливого майбутнього.</p>
+                        <div class="cta-buttons">
+                            <a href="#" class="btn-primary btn-large open-donate-modal">
+                                <i class="fas fa-hand-holding-heart"></i>
+                                <span>Підтримати зараз</span>
+                            </a>
+                            <a href="#" class="btn-outline-white btn-large open-volunteer-modal">
+                                <i class="fas fa-users"></i>
+                                <span>Стати волонтером</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>largerthan<span class="logo-accent">/</span></h3>
+                    <p>Створюємо інклюзивне середовище для дітей з особливими потребами в Україні з 2010 року.</p>
+                    <div class="footer-socials">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Навігація</h4>
+                    <ul>
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="about.html">Про нас</a></li>
+                        <li><a href="what-we-do.html">Що ми робимо</a></li>
+                        <li><a href="media.html">Медіа</a></li>
+                        <li><a href="contact.html">Контакти</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Підтримка</h4>
+                    <ul>
+                        <li><a href="#" class="open-donate-modal">Пожертвувати</a></li>
+                        <li><a href="#" class="open-volunteer-modal">Стати волонтером</a></li>
+                        <li><a href="#">Партнерство</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Контакти</h4>
+                    <ul class="footer-contacts">
+                        <li><i class="fas fa-map-marker-alt"></i> вул. Хрещатик 1, Київ</li>
+                        <li><i class="fas fa-phone-alt"></i> +380 44 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@largerthan.org</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Підпишіться</h4>
+                    <p>Отримуйте новини та оновлення</p>
+                    <form class="subscribe-form">
+                        <div class="subscribe-input-group">
+                            <input type="email" placeholder="Ваш Email">
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Largerthan. Всі права захищені.</p>
+                <div class="footer-links">
+                    <a href="#">Політика конфіденційності</a>
+                    <a href="#">Умови використання</a>
+                    <a href="admin.html" title="Адмін-панель (демо JSON DB)">Адмін</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальне вікно відео -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <video controls id="mainVideo" width="100%">
+                <source src="IMG/212511_tiny.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Модальне вікно пожертв -->
+    <div id="donateModal" class="modal-overlay">
+        <div class="modal-window">
+            <div class="modal-close-btn">&times;</div>
+            <h2 class="modal-title">Підтримати нас</h2>
+            <p class="modal-description">Ваша пожертва допоможе дітям отримати необхідну допомогу.</p>
+            <form class="modal-form" id="donateForm">
+                <div class="donation-amounts">
+                    <button type="button" data-amount="500" class="amount-btn">500₴</button>
+                    <button type="button" data-amount="1000" class="amount-btn">1000₴</button>
+                    <button type="button" data-amount="2000" class="amount-btn">2000₴</button>
+                    <button type="button" data-amount="5000" class="amount-btn">5000₴</button>
+                    <button type="button" data-amount="other" class="amount-btn">Інша сума</button>
+                </div>
+                <div class="input-group custom-amount" style="display: none;">
+                    <label>Сума пожертви (₴)</label>
+                    <input type="number" id="customAmount" class="line-input" placeholder="Введіть суму">
+                </div>
+                <div class="form-row">
+                    <div class="input-group"><label>Ім'я</label><input type="text" id="donateName" class="line-input" required></div>
+                    <div class="input-group"><label>Прізвище</label><input type="text" id="donateSurname" class="line-input" required></div>
+                </div>
+                <div class="input-group"><label>Email</label><input type="email" id="donateEmail" class="line-input" required></div>
+                <button type="submit" class="modal-submit-btn">Підтримати</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальне вікно волонтера -->
+    <div id="volunteerModal" class="modal-overlay">
+        <div class="modal-window">
+            <div class="modal-close-btn">&times;</div>
+            <h2 class="modal-title">Стати волонтером</h2>
+            <p class="modal-description">Заповніть форму, щоб приєднатися до нашої команди.</p>
+            <form class="modal-form" id="volunteerForm">
+                <div class="form-row">
+                    <div class="input-group"><label>Ім'я</label><input type="text" id="volunteerName" class="line-input" required></div>
+                    <div class="input-group"><label>Прізвище</label><input type="text" id="volunteerSurname" class="line-input" required></div>
+                </div>
+                <div class="input-group"><label>Email</label><input type="email" id="volunteerEmail" class="line-input" required></div>
+                <div class="input-group"><label>Телефон</label><input type="tel" id="volunteerPhone" class="line-input" required></div>
+                <div class="input-group"><label>Чому ви хочете стати волонтером?</label><textarea id="volunteerMessage" class="box-input" rows="3" required></textarea></div>
+                <button type="submit" class="modal-submit-btn">Надіслати заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="scrollToTop" class="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

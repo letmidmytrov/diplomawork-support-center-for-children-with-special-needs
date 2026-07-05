@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти - Largerthan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2220%22 font-size=%2222%22>%E2%9D%A4</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo"><span class="logo-text">largerthan<span class="logo-accent">/</span></span></div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="about.html">Про нас</a></li>
+                        <li><a href="what-we-do.html">Що ми робимо</a></li>
+                        <li><a href="media.html">Медіа</a></li>
+                        <li><a href="contact.html" class="active">Контакти</a></li>
+                    </ul>
+                </nav>
+                <div class="header-tools">
+                    <button id="searchToggle" class="icon-btn" type="button" title="Пошук (Ctrl+K)" aria-label="Пошук">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button id="themeToggle" class="icon-btn theme-toggle" type="button" title="Перемкнути тему" aria-label="Перемкнути тему">
+                        <i class="fas fa-moon icon-moon"></i>
+                        <i class="fas fa-sun icon-sun"></i>
+                    </button>
+                    <a href="#" class="btn-donate open-donate-modal" id="mainDonateBtn">
+                        <i class="fas fa-heart"></i>
+                        <span>Пожертвувати</span>
+                    </a>
+                </div>
+                <div class="burger-menu">
+                    <div class="burger-icon">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="page-header v2-page-header">
+            <div class="container">
+                <div class="page-header-content">
+                    <span class="page-badge">Зв'яжіться з нами</span>
+                    <h1 class="page-title">Ми завжди на зв'язку</h1>
+                    <p class="page-desc">Маєте питання? Хочете допомогти? Напишіть нам — і ми відповімо протягом 24 годин.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick channels -->
+        <section class="section-padding contact-channels-section">
+            <div class="container">
+                <div class="contact-channels">
+                    <a href="tel:+380441234567" class="channel-card">
+                        <span class="channel-icon" style="--c1:#FF8A3D;--c2:#F2C94C"><i class="fas fa-phone-alt"></i></span>
+                        <div>
+                            <h4>Телефон</h4>
+                            <p>+380 44 123 4567</p>
+                            <span class="channel-meta">Пн–Пт 9:00—18:00</span>
+                        </div>
+                    </a>
+                    <a href="mailto:info@largerthan.org" class="channel-card">
+                        <span class="channel-icon" style="--c1:#5DADE2;--c2:#3498DB"><i class="fas fa-envelope"></i></span>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@largerthan.org</p>
+                            <span class="channel-meta">Відповідаємо за 24 год</span>
+                        </div>
+                    </a>
+                    <a href="#contactForm" class="channel-card">
+                        <span class="channel-icon" style="--c1:#9B59B6;--c2:#8E44AD"><i class="fas fa-paper-plane"></i></span>
+                        <div>
+                            <h4>Форма звернення</h4>
+                            <p>Залиште повідомлення</p>
+                            <span class="channel-meta">Усі типи запитів</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form + info -->
+        <section class="section-padding contact-section-v2">
+            <div class="container">
+                <div class="contact-grid-v2">
+                    <div class="contact-card-form">
+                        <span class="section-subtitle">Форма звернення</span>
+                        <h2 class="section-title" style="margin-top:8px">Напишіть нам</h2>
+                        <p class="form-lead">Заповніть форму нижче — ми отримаємо ваше звернення одразу й повернемось зі зворотним зв'язком.</p>
+
+                        <form class="contact-form-v2" id="contactForm" novalidate>
+                            <!-- Topic chips -->
+                            <div class="topic-chips" role="radiogroup" aria-label="Тип звернення">
+                                <button type="button" class="chip active" data-topic="Загальне"><i class="fas fa-comment-dots"></i> Загальне</button>
+                                <button type="button" class="chip" data-topic="Партнерство"><i class="fas fa-handshake"></i> Партнерство</button>
+                                <button type="button" class="chip" data-topic="Волонтерство"><i class="fas fa-heart"></i> Волонтерство</button>
+                                <button type="button" class="chip" data-topic="Допомога"><i class="fas fa-hand-holding-heart"></i> Я потребую допомоги</button>
+                                <button type="button" class="chip" data-topic="Преса"><i class="fas fa-newspaper"></i> Преса</button>
+                            </div>
+
+                            <div class="field-grid">
+                                <div class="float-field">
+                                    <input type="text" id="name" placeholder=" " required>
+                                    <label for="name">Ваше ім'я *</label>
+                                </div>
+                                <div class="float-field">
+                                    <input type="text" id="surname" placeholder=" ">
+                                    <label for="surname">Прізвище</label>
+                                </div>
+                                <div class="float-field">
+                                    <input type="email" id="email" placeholder=" " required>
+                                    <label for="email">Email *</label>
+                                </div>
+                                <div class="float-field">
+                                    <input type="tel" id="phone" placeholder=" ">
+                                    <label for="phone">Телефон</label>
+                                </div>
+                                <div class="float-field full">
+                                    <input type="text" id="subject" placeholder=" " required>
+                                    <label for="subject">Тема повідомлення *</label>
+                                </div>
+                                <div class="float-field full">
+                                    <textarea id="message" rows="5" placeholder=" " required></textarea>
+                                    <label for="message">Ваше повідомлення *</label>
+                                    <span class="char-counter"><span id="msgChars">0</span>/600</span>
+                                </div>
+                            </div>
+
+                            <div class="form-bottom">
+                                <label class="check-line">
+                                    <input type="checkbox" id="contactConsent" checked>
+                                    <span>Погоджуюся з обробкою персональних даних</span>
+                                </label>
+                                <button type="submit" class="btn-primary btn-large">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <span>Надіслати</span>
+                                </button>
+                            </div>
+                            <div id="formMessage" style="margin-top: 16px; display: none;"></div>
+                        </form>
+                    </div>
+
+                    <aside class="contact-card-info">
+                        <div class="info-block">
+                            <span class="info-ic"><i class="fas fa-map-marker-alt"></i></span>
+                            <div>
+                                <h4>Головний офіс</h4>
+                                <p>вул. Хрещатик 1, Київ, 01001</p>
+                            </div>
+                        </div>
+                        <div class="info-block">
+                            <span class="info-ic"><i class="fas fa-clock"></i></span>
+                            <div>
+                                <h4>Графік роботи</h4>
+                                <p>Пн–Пт: 9:00 — 18:00<br>Сб: 10:00 — 15:00<br>Нд: вихідний</p>
+                            </div>
+                        </div>
+                        <div class="info-block">
+                            <span class="info-ic"><i class="fas fa-globe"></i></span>
+                            <div>
+                                <h4>Регіони присутності</h4>
+                                <p>Київ, Львів, Одеса, Дніпро, Харків та ще 10 міст України.</p>
+                            </div>
+                        </div>
+                        <div class="info-cta">
+                            <h4>Хочете долучитися?</h4>
+                            <p>Найшвидший шлях — стати волонтером або підтримати один з активних проєктів.</p>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                                <a href="#" class="btn-primary open-volunteer-modal"><i class="fas fa-user-plus"></i> Волонтером</a>
+                                <a href="#" class="btn-outline open-donate-modal"><i class="fas fa-heart"></i> Підтримати</a>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map -->
+        <section class="map-section section-padding bg-light">
+            <div class="container">
+                <div class="map-wrap">
+                    <div class="map-side">
+                        <span class="section-subtitle">На мапі</span>
+                        <h2 class="section-title">Завітайте до нашого офісу</h2>
+                        <p>Ми завжди раді особистій зустрічі — приходьте з ідеями, питаннями або просто на каву. Перед візитом краще домовитися про час.</p>
+                        <a href="#contactForm" class="btn-primary"><i class="fas fa-calendar-check"></i> Записатися</a>
+                    </div>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2540.777421768486!2d30.521729315731628!3d50.45056937947623!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4ce526ab878c9%3A0x6aa84e11f18ce502!2z0KXRgNC10YnCQsGC0LjQuiwg0LrQuNC90L4g0JzQsNC50LTQsNC9INCd0LXQt9Cw0LzQvtC20L3QvtGB0YLQuA!5e0!3m2!1suk!2sua!4v1647521248000!5m2!1suk!2sua" width="100%" height="420" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq-section section-padding">
+            <div class="container">
+                <div class="faq-header">
+                    <span class="section-subtitle">FAQ</span>
+                    <h2 class="section-title">Часті запитання</h2>
+                </div>
+                <div class="faq-grid">
+                    <!-- Динамічно з db.json (якщо вже немає елементів) -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>largerthan<span class="logo-accent">/</span></h3>
+                    <p>Створюємо інклюзивне середовище для дітей з особливими потребами в Україні з 2010 року.</p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Навігація</h4>
+                    <ul>
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="about.html">Про нас</a></li>
+                        <li><a href="what-we-do.html">Що ми робимо</a></li>
+                        <li><a href="media.html">Медіа</a></li>
+                        <li><a href="contact.html">Контакти</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Підтримка</h4>
+                    <ul>
+                        <li><a href="#" class="open-donate-modal">Пожертвувати</a></li>
+                        <li><a href="#" class="open-volunteer-modal">Стати волонтером</a></li>
+                        <li><a href="#">Партнерство</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Контакти</h4>
+                    <ul class="footer-contacts">
+                        <li><i class="fas fa-map-marker-alt"></i> вул. Хрещатик 1, Київ</li>
+                        <li><i class="fas fa-phone-alt"></i> +380 44 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@largerthan.org</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Підпишіться</h4>
+                    <p>Отримуйте новини та оновлення</p>
+                    <form class="subscribe-form">
+                        <div class="subscribe-input-group">
+                            <input type="email" placeholder="Ваш Email">
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Largerthan. Всі права захищені.</p>
+                <div class="footer-links">
+                    <a href="#">Політика конфіденційності</a>
+                    <a href="#">Умови використання</a>
+                    <a href="admin.html" title="Адмін-панель (демо JSON DB)">Адмін</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="donateModal" class="modal-overlay">
+        <div class="modal-window">
+            <div class="modal-close-btn">&times;</div>
+            <h2 class="modal-title">Підтримати нас</h2>
+            <p class="modal-description">Ваша пожертва допоможе дітям отримати необхідну допомогу.</p>
+            <form class="modal-form" id="donateForm">
+                <div class="donation-amounts">
+                    <button type="button" data-amount="500" class="amount-btn">500₴</button>
+                    <button type="button" data-amount="1000" class="amount-btn">1000₴</button>
+                    <button type="button" data-amount="2000" class="amount-btn">2000₴</button>
+                    <button type="button" data-amount="5000" class="amount-btn">5000₴</button>
+                    <button type="button" data-amount="other" class="amount-btn">Інша сума</button>
+                </div>
+                <div class="input-group custom-amount" style="display: none;">
+                    <label>Сума пожертви (₴)</label>
+                    <input type="number" id="customAmount" class="line-input" placeholder="Введіть суму">
+                </div>
+                <div class="form-row">
+                    <div class="input-group"><label>Ім'я</label><input type="text" id="donateName" class="line-input" required></div>
+                    <div class="input-group"><label>Прізвище</label><input type="text" id="donateSurname" class="line-input" required></div>
+                </div>
+                <div class="input-group"><label>Email</label><input type="email" id="donateEmail" class="line-input" required></div>
+                <button type="submit" class="modal-submit-btn">Підтримати</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="volunteerModal" class="modal-overlay">
+        <div class="modal-window">
+            <div class="modal-close-btn">&times;</div>
+            <h2 class="modal-title">Стати волонтером</h2>
+            <p class="modal-description">Заповніть форму, щоб приєднатися до нашої команди.</p>
+            <form class="modal-form" id="volunteerForm">
+                <div class="form-row">
+                    <div class="input-group"><label>Ім'я</label><input type="text" id="volunteerName" class="line-input" required></div>
+                    <div class="input-group"><label>Прізвище</label><input type="text" id="volunteerSurname" class="line-input" required></div>
+                </div>
+                <div class="input-group"><label>Email</label><input type="email" id="volunteerEmail" class="line-input" required></div>
+                <div class="input-group"><label>Телефон</label><input type="tel" id="volunteerPhone" class="line-input" required></div>
+                <div class="input-group"><label>Чому ви хочете стати волонтером?</label><textarea id="volunteerMessage" class="box-input" rows="3" required></textarea></div>
+                <button type="submit" class="modal-submit-btn">Надіслати заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="scrollToTop" class="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="script.js"></script>
+    <script>
+    // Topic chips + char counter
+    document.addEventListener('DOMContentLoaded', () => {
+      const chips = document.querySelectorAll('.topic-chips .chip');
+      const subjectInput = document.getElementById('subject');
+      chips.forEach((c) => c.addEventListener('click', () => {
+        chips.forEach((x) => x.classList.remove('active'));
+        c.classList.add('active');
+        const t = c.getAttribute('data-topic');
+        if (subjectInput && (subjectInput.value.trim() === '' || subjectInput.dataset.fromChip === '1')) {
+          subjectInput.value = t;
+          subjectInput.dataset.fromChip = '1';
+        }
+      }));
+      const msg = document.getElementById('message');
+      const counter = document.getElementById('msgChars');
+      if (msg && counter) {
+        const update = () => { counter.textContent = msg.value.length; };
+        msg.addEventListener('input', update); update();
+      }
+    });
+    </script>
+</body>
+</html>

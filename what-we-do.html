@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Що ми робимо - Largerthan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2220%22 font-size=%2222%22>%E2%9D%A4</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo"><span class="logo-text">largerthan<span class="logo-accent">/</span></span></div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="about.html">Про нас</a></li>
+                        <li><a href="what-we-do.html" class="active">Що ми робимо</a></li>
+                        <li><a href="media.html">Медіа</a></li>
+                        <li><a href="contact.html">Контакти</a></li>
+                    </ul>
+                </nav>
+                <div class="header-tools">
+                    <button id="searchToggle" class="icon-btn" type="button" title="Пошук (Ctrl+K)" aria-label="Пошук">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button id="themeToggle" class="icon-btn theme-toggle" type="button" title="Перемкнути тему" aria-label="Перемкнути тему">
+                        <i class="fas fa-moon icon-moon"></i>
+                        <i class="fas fa-sun icon-sun"></i>
+                    </button>
+                    <a href="#" class="btn-donate open-donate-modal" id="mainDonateBtn">
+                        <i class="fas fa-heart"></i>
+                        <span>Пожертвувати</span>
+                    </a>
+                </div>
+                <div class="burger-menu">
+                    <div class="burger-icon">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO with KPI -->
+        <section class="wwd-hero">
+            <div class="container">
+                <div class="wwd-hero-grid">
+                    <div class="wwd-hero-text">
+                        <span class="page-badge">Що ми робимо</span>
+                        <h1 class="page-title">Комплексна допомога — від першої консультації до самостійного життя</h1>
+                        <p class="page-desc">10+ напрямків роботи, 15 регіонів України, 24 центри й команда з 60 фахівців. Кожна історія починається з простого «запитайте нас».</p>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+                            <a href="#programsAnchor" class="btn-primary"><i class="fas fa-list"></i> Наші програми</a>
+                            <a href="#processAnchor" class="btn-outline"><i class="fas fa-route"></i> Як ми працюємо</a>
+                        </div>
+                    </div>
+                    <div class="wwd-hero-kpis">
+                        <div class="kpi"><span class="kpi-num counter" data-count="5187">0</span><span>дітей під опікою</span></div>
+                        <div class="kpi"><span class="kpi-num counter" data-count="24">0</span><span>центрів допомоги</span></div>
+                        <div class="kpi"><span class="kpi-num counter" data-count="60">0</span><span>фахівців</span></div>
+                        <div class="kpi"><span class="kpi-num counter" data-count="15">0</span><span>регіонів</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIRECTIONS — 6 colored cards -->
+        <section class="directions-section section-padding">
+            <div class="container">
+                <div class="features-header" style="text-align:center">
+                    <span class="section-subtitle">Напрямки</span>
+                    <h2 class="section-title">Шість стовпів нашої роботи</h2>
+                    <p>Ми не лікуємо «діагнози». Ми супроводжуємо родини на шляху до самостійного, повноцінного життя.</p>
+                </div>
+                <div class="directions-grid">
+                    <div class="direction-card" style="--g1:#FF8A3D;--g2:#F2C94C">
+                        <span class="dir-ic"><i class="fas fa-hand-holding-heart"></i></span>
+                        <h3>Підтримка родини</h3>
+                        <p>Психологічне консультування, групи підтримки для батьків і братів-сестер, юридична допомога.</p>
+                        <ul>
+                            <li>Індивідуальні та сімейні сесії</li>
+                            <li>Гарячі лінії 24/7</li>
+                            <li>Навчальні семінари</li>
+                        </ul>
+                    </div>
+                    <div class="direction-card" style="--g1:#5DADE2;--g2:#3498DB">
+                        <span class="dir-ic"><i class="fas fa-stethoscope"></i></span>
+                        <h3>Медична реабілітація</h3>
+                        <p>Команда лікарів і фізіотерапевтів супроводжує дитину від діагностики до повної програми відновлення.</p>
+                        <ul>
+                            <li>ЛФК та фізіотерапія</li>
+                            <li>Бобат-терапія</li>
+                            <li>Гідротерапія</li>
+                        </ul>
+                    </div>
+                    <div class="direction-card" style="--g1:#27AE60;--g2:#16A085">
+                        <span class="dir-ic"><i class="fas fa-graduation-cap"></i></span>
+                        <h3>Освіта та інклюзія</h3>
+                        <p>Допомагаємо інтегрувати дитину у дитсадок чи школу, працюємо з педагогами та однокласниками.</p>
+                        <ul>
+                            <li>Тьютори та асистенти</li>
+                            <li>Адаптовані матеріали</li>
+                            <li>Тренінги для шкіл</li>
+                        </ul>
+                    </div>
+                    <div class="direction-card" style="--g1:#9B59B6;--g2:#8E44AD">
+                        <span class="dir-ic"><i class="fas fa-palette"></i></span>
+                        <h3>Творчість і арт-терапія</h3>
+                        <p>Малювання, музика, ліплення, театр — ми відкриваємо в дітях те, чого не покажуть жодні аналізи.</p>
+                        <ul>
+                            <li>Студії мистецтва</li>
+                            <li>Музичні гуртки</li>
+                            <li>Інклюзивний театр</li>
+                        </ul>
+                    </div>
+                    <div class="direction-card" style="--g1:#E74C3C;--g2:#C0392B">
+                        <span class="dir-ic"><i class="fas fa-running"></i></span>
+                        <h3>Спорт і рух</h3>
+                        <p>Адаптивний спорт у безпечному середовищі — від плавання та йоги до баскетболу на візках.</p>
+                        <ul>
+                            <li>Адаптивний фітнес</li>
+                            <li>Команди змагань</li>
+                            <li>Туристичні походи</li>
+                        </ul>
+                    </div>
+                    <div class="direction-card" style="--g1:#1D2130;--g2:#2B3148">
+                        <span class="dir-ic"><i class="fas fa-briefcase"></i></span>
+                        <h3>Підготовка до дорослого життя</h3>
+                        <p>Профорієнтація, побутові навички, стажування у дружніх до інклюзії компаніях.</p>
+                        <ul>
+                            <li>Кар'єрні консультації</li>
+                            <li>Майстерні навичок</li>
+                            <li>Партнери-роботодавці</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS / TIMELINE -->
+        <section id="processAnchor" class="process-section section-padding bg-light">
+            <div class="container">
+                <div class="features-header" style="text-align:center">
+                    <span class="section-subtitle">Процес</span>
+                    <h2 class="section-title">Як виглядає шлях до нашої допомоги</h2>
+                </div>
+                <ol class="timeline">
+                    <li class="t-step">
+                        <span class="t-num">1</span>
+                        <h4>Заявка</h4>
+                        <p>Заповнюєте форму на сайті або телефонуєте — ми приймаємо звернення 24/7.</p>
+                    </li>
+                    <li class="t-step">
+                        <span class="t-num">2</span>
+                        <h4>Перша зустріч</h4>
+                        <p>Координатор знайомиться з родиною, складає мапу потреб і пояснює, що далі.</p>
+                    </li>
+                    <li class="t-step">
+                        <span class="t-num">3</span>
+                        <h4>План супроводу</h4>
+                        <p>Команда фахівців укладає індивідуальний план на 3–12 місяців з конкретними KPI.</p>
+                    </li>
+                    <li class="t-step">
+                        <span class="t-num">4</span>
+                        <h4>Робота і моніторинг</h4>
+                        <p>Регулярні сесії, контрольні точки, гнучке коригування плану — і реальні результати.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- FEATURES (auto from db.json) -->
+        <section class="features-section section-padding">
+            <div class="container">
+                <div class="features-header" style="text-align:center">
+                    <span class="section-subtitle">Послуги</span>
+                    <h2 class="section-title">Послуги, доступні нашим підопічним</h2>
+                    <p>Ці позиції рендеряться з <code>data/db.json</code> — модель може зростати разом з організацією.</p>
+                </div>
+                <div class="features-grid v2-features" id="featuresContainer">
+                    <!-- Динамічно з db.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRAMS with progress -->
+        <section id="programsAnchor" class="programs-section section-padding bg-light">
+            <div class="container">
+                <div class="programs-header" style="text-align:center">
+                    <span class="section-subtitle">Активні програми</span>
+                    <h2 class="section-title">Що зараз у роботі</h2>
+                    <p>Прогрес-бар показує реальний стан виконання програм у поточному кварталі.</p>
+                </div>
+                <div class="programs-grid v2-programs" id="programsContainer">
+                    <!-- Динамічно -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="projects-section section-padding" id="projects">
+            <div class="container">
+                <div class="projects-header" style="text-align:center">
+                    <span class="section-subtitle">Виконані проєкти</span>
+                    <h2 class="section-title">Реальні історії, реальні зміни</h2>
+                    <p>Натисніть на картку, щоб дізнатись деталі.</p>
+                </div>
+                <div class="projects-grid v2-projects">
+                    <div class="project-card v2">
+                        <div class="project-image"><img src="IMG/b1.jpg" alt="Mission smile"></div>
+                        <div class="project-overlay">
+                            <span class="proj-tag">Подія</span>
+                            <h3>Mission smile 1k</h3>
+                            <p>Благодійний забіг у природі — 1 000 родин одночасно.</p>
+                            <a href="#" class="btn-white project-details-btn" data-project="smile">Дізнатись більше</a>
+                        </div>
+                    </div>
+                    <div class="project-card v2">
+                        <div class="project-image"><img src="IMG/b2.jpg" alt="Weekly excursions"></div>
+                        <div class="project-overlay">
+                            <span class="proj-tag">Тижневе</span>
+                            <h3>Weekly excursions</h3>
+                            <p>Щотижневі екскурсії по Україні — діти бачать світ за межами лікарні.</p>
+                            <a href="#" class="btn-white project-details-btn" data-project="excursions">Дізнатись більше</a>
+                        </div>
+                    </div>
+                    <div class="project-card v2">
+                        <div class="project-image"><img src="IMG/b3.jpg" alt="Monthly awareness"></div>
+                        <div class="project-overlay">
+                            <span class="proj-tag">Адвокація</span>
+                            <h3>Monthly awareness</h3>
+                            <p>Інформаційні кампанії, що ламають стереотипи про інклюзію.</p>
+                            <a href="#" class="btn-white project-details-btn" data-project="awareness">Дізнатись більше</a>
+                        </div>
+                    </div>
+                    <div class="project-card v2">
+                        <div class="project-image"><img src="IMG/v2.jpg" alt="Therapy sessions"></div>
+                        <div class="project-overlay">
+                            <span class="proj-tag">Терапія</span>
+                            <h3>Therapy sessions</h3>
+                            <p>Індивідуальні заняття з фахівцями: психолог, логопед, дефектолог.</p>
+                            <a href="#" class="btn-white project-details-btn" data-project="therapy">Дізнатись більше</a>
+                        </div>
+                    </div>
+                    <div class="project-card v2">
+                        <div class="project-image"><img src="IMG/v3.jpg" alt="Education program"></div>
+                        <div class="project-overlay">
+                            <span class="proj-tag">Освіта</span>
+                            <h3>Education program</h3>
+                            <p>Адаптація освіти для дітей з різними потребами.</p>
+                            <a href="#" class="btn-white project-details-btn" data-project="education">Дізнатись більше</a>
+                        </div>
+                    </div>
+                    <div class="project-card v2">
+                        <div class="project-image"><img src="IMG/n1.jpg" alt="Sports activities"></div>
+                        <div class="project-overlay">
+                            <span class="proj-tag">Спорт</span>
+                            <h3>Sports activities</h3>
+                            <p>Адаптивний спорт і змагання для всіх рівнів підготовки.</p>
+                            <a href="#" class="btn-white project-details-btn" data-project="sports">Дізнатись більше</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMPACT STRIP -->
+        <section class="impact-strip">
+            <div class="container">
+                <div class="impact-grid">
+                    <div><strong>98%</strong><span>родин рекомендують нас іншим</span></div>
+                    <div><strong>72%</strong><span>дітей покращують моторику за рік</span></div>
+                    <div><strong>5×</strong><span>швидше отримання терапії з нашою допомогою</span></div>
+                    <div><strong>34M+</strong><span>гривень спрямовано на програми</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PARTNERS -->
+        <section class="partners-section section-padding">
+            <div class="container">
+                <span class="section-subtitle" style="text-align:center;display:block">Партнери</span>
+                <h2 class="section-title" style="text-align:center">Ми працюємо разом з</h2>
+                <div class="partners-row">
+                    <div class="partner">UNICEF</div>
+                    <div class="partner">EU4Health</div>
+                    <div class="partner">Forbes Ukraine</div>
+                    <div class="partner">МОЗ України</div>
+                    <div class="partner">Kyivstar</div>
+                    <div class="partner">Nova Poshta</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-wrapper">
+                    <div class="cta-content">
+                        <span class="cta-badge">Долучайтеся</span>
+                        <h2>Кожна гривня та кожна година — це конкретна дитина, яку ми можемо підтримати</h2>
+                        <div class="cta-buttons">
+                            <a href="#" class="btn-primary btn-large open-volunteer-modal">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Стати волонтером</span>
+                            </a>
+                            <a href="#" class="btn-outline-white btn-large open-donate-modal">
+                                <i class="fas fa-hand-holding-heart"></i>
+                                <span>Пожертвувати</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>largerthan<span class="logo-accent">/</span></h3>
+                    <p>Створюємо інклюзивне середовище для дітей з особливими потребами в Україні з 2010 року.</p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Навігація</h4>
+                    <ul>
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="about.html">Про нас</a></li>
+                        <li><a href="what-we-do.html">Що ми робимо</a></li>
+                        <li><a href="media.html">Медіа</a></li>
+                        <li><a href="contact.html">Контакти</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Підтримка</h4>
+                    <ul>
+                        <li><a href="#" class="open-donate-modal">Пожертвувати</a></li>
+                        <li><a href="#" class="open-volunteer-modal">Стати волонтером</a></li>
+                        <li><a href="#">Партнерство</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Контакти</h4>
+                    <ul class="footer-contacts">
+                        <li><i class="fas fa-map-marker-alt"></i> вул. Хрещатик 1, Київ</li>
+                        <li><i class="fas fa-phone-alt"></i> +380 44 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@largerthan.org</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Підпишіться</h4>
+                    <p>Отримуйте новини та оновлення</p>
+                    <form class="subscribe-form">
+                        <div class="subscribe-input-group">
+                            <input type="email" placeholder="Ваш Email">
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Largerthan. Всі права захищені.</p>
+                <div class="footer-links">
+                    <a href="#">Політика конфіденційності</a>
+                    <a href="#">Умови використання</a>
+                    <a href="admin.html" title="Адмін-панель (демо JSON DB)">Адмін</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модалка для деталей проєктів -->
+    <div id="projectModal" class="modal-overlay">
+        <div class="modal-window modal-large">
+            <div class="modal-close-btn">&times;</div>
+            <h2 class="modal-title" id="projectModalTitle"></h2>
+            <div class="modal-body" id="projectModalBody"></div>
+        </div>
+    </div>
+
+    <div id="donateModal" class="modal-overlay">
+        <div class="modal-window">
+            <div class="modal-close-btn">&times;</div>
+            <h2 class="modal-title">Підтримати нас</h2>
+            <p class="modal-description">Ваша пожертва допоможе дітям отримати необхідну допомогу.</p>
+            <form class="modal-form" id="donateForm">
+                <div class="donation-amounts">
+                    <button type="button" data-amount="500" class="amount-btn">500₴</button>
+                    <button type="button" data-amount="1000" class="amount-btn">1000₴</button>
+                    <button type="button" data-amount="2000" class="amount-btn">2000₴</button>
+                    <button type="button" data-amount="5000" class="amount-btn">5000₴</button>
+                    <button type="button" data-amount="other" class="amount-btn">Інша сума</button>
+                </div>
+                <div class="input-group custom-amount" style="display: none;">
+                    <label>Сума пожертви (₴)</label>
+                    <input type="number" id="customAmount" class="line-input" placeholder="Введіть суму">
+                </div>
+                <div class="form-row">
+                    <div class="input-group"><label>Ім'я</label><input type="text" id="donateName" class="line-input" required></div>
+                    <div class="input-group"><label>Прізвище</label><input type="text" id="donateSurname" class="line-input" required></div>
+                </div>
+                <div class="input-group"><label>Email</label><input type="email" id="donateEmail" class="line-input" required></div>
+                <button type="submit" class="modal-submit-btn">Підтримати</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="volunteerModal" class="modal-overlay">
+        <div class="modal-window">
+            <div class="modal-close-btn">&times;</div>
+            <h2 class="modal-title">Стати волонтером</h2>
+            <p class="modal-description">Заповніть форму, щоб приєднатися до нашої команди.</p>
+            <form class="modal-form" id="volunteerForm">
+                <div class="form-row">
+                    <div class="input-group"><label>Ім'я</label><input type="text" id="volunteerName" class="line-input" required></div>
+                    <div class="input-group"><label>Прізвище</label><input type="text" id="volunteerSurname" class="line-input" required></div>
+                </div>
+                <div class="input-group"><label>Email</label><input type="email" id="volunteerEmail" class="line-input" required></div>
+                <div class="input-group"><label>Телефон</label><input type="tel" id="volunteerPhone" class="line-input" required></div>
+                <div class="input-group"><label>Чому ви хочете стати волонтером?</label><textarea id="volunteerMessage" class="box-input" rows="3" required></textarea></div>
+                <button type="submit" class="modal-submit-btn">Надіслати заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="scrollToTop" class="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
